@@ -1,0 +1,7 @@
+.footer-brand-image{display:block;width:136px;max-width:100%;flex-shrink:0;line-height:0;mix-blend-mode:screen}
+.footer-brand-image>span{position:relative;display:block;overflow:hidden;aspect-ratio:620/270}
+.footer-brand-image img{position:absolute;width:174.194%;height:auto;max-width:none;left:-35.484%;top:-125.926%;filter:grayscale(1) contrast(3)}
+.statement-footer .statement-footer-intro{mix-blend-mode:normal}
+.statement-footer .footer-brand-image{mix-blend-mode:normal}
+.statement-footer .footer-brand-image img{filter:none}
+@media(max-width:767px){.footer-brand-image{width:112px}}

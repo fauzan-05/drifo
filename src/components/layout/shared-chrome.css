@@ -1,0 +1,16 @@
+.public-site{position:relative;background:#050505;color:#f6f6f6;font-family:Arial,Helvetica,sans-serif}
+.shared-header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:24px 7%;min-height:112px;mix-blend-mode:screen}
+.shared-header-logo{display:block;width:136px;flex-shrink:0;mix-blend-mode:screen;line-height:0}
+.shared-header-logo>span{display:block;position:relative;overflow:hidden;aspect-ratio:620/270}
+.shared-header-logo img{position:absolute;width:174.194%;height:auto;max-width:none;left:-35.484%;top:-125.926%}
+.public-site .shared-header,.public-site .shared-header-logo{mix-blend-mode:normal}
+.shared-header nav{display:flex;align-items:center;gap:27px}
+.shared-header nav a{font-size:13px;color:#ccc;padding:8px 0;border-bottom:1px solid transparent}
+.shared-header nav a:hover,.shared-header nav a[aria-current=page]{color:#fff}
+.shared-header nav a[aria-current=page]{border-bottom-color:#fff}
+.shared-header-contact{font-size:12px;border:1px solid #ffffff70;border-radius:4px;padding:11px 16px}
+.public-site .editorial-top,.public-site .about-hero,.public-site .rock-hero{padding-top:112px}
+.public-site .statement-footer{font-family:Arial,Helvetica,sans-serif;width:100%;box-sizing:border-box}
+.shared-header a:focus-visible{outline:2px solid #fff;outline-offset:5px}
+@media(max-width:800px){.shared-header{padding-left:5%;padding-right:5%;gap:20px}.shared-header nav{gap:18px}}
+@media(max-width:600px){.shared-header{flex-wrap:wrap;justify-content:space-between;gap:15px;padding:16px 5%;min-height:138px}.shared-header-logo{width:112px}.shared-header-contact{font-size:10px;padding:10px 12px}.shared-header nav{order:3;width:100%;justify-content:space-between;gap:12px}.shared-header nav a{font-size:12px}.public-site .editorial-top,.public-site .about-hero,.public-site .rock-hero{padding-top:138px}}

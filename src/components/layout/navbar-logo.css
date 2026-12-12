@@ -1,0 +1,8 @@
+.navbar-brand{display:block;flex-shrink:0;width:136px;line-height:0;mix-blend-mode:multiply}
+.navbar-logo-frame{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:620/270}
+.navbar-logo-frame img{position:absolute;width:174.194%;height:auto;max-width:none;left:-35.484%;top:-125.926%;display:block;filter:grayscale(1) invert(1) contrast(2)}
+.site-header.public-header{mix-blend-mode:screen}
+.site-header.public-header{height:auto;min-height:112px;padding-top:12px;padding-bottom:12px}
+.public-header nav{margin-left:auto;margin-right:auto}
+.site-header.public-header nav a{font-size:13px}
+@media(max-width:600px){.navbar-brand{width:112px}.site-header.public-header{min-height:110px;padding-top:15px;padding-bottom:15px}.public-header nav{margin:0}}
