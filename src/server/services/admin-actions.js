@@ -12,7 +12,7 @@ export async function mutateRecord(module, operation, id, values) {
   try {
     if (operation === "delete") {
       if (!id) return { error: "Record missing." };
-      deleteRecord(module, id);
+      await deleteRecord(module, id);
     } else if (operation === "save") {
       const data = {};
       for (const [key, label, type, required] of definition.fields) {
@@ -32,15 +32,15 @@ export async function mutateRecord(module, operation, id, values) {
       if (module === "invoices") {
         if (data.due < data.date) return { error: "Due date must be on or after the invoice date." };
         if (Number(data.tax) > 100) return { error: "Tax must be between 0 and 100%." };
-        if (listRecords(module).some((entry) => entry.name === data.name && entry.id !== id)) return { error: "Invoice number already exists." };
+        if ((await listRecords(module)).some((entry) => entry.name === data.name && entry.id !== id)) return { error: "Invoice number already exists." };
         if (Number(data.paid) > Number(data.amount) * (1 + Number(data.tax || 0) / 100)) return { error: "Paid amount cannot exceed the total." };
         if (data.status === "Paid" && Math.round(Number(data.paid || 0) * 100) !== Math.round(Number(data.amount) * (1 + Number(data.tax || 0) / 100) * 100)) return { error: "Record the full payment before marking this invoice Paid." };
       }
       if (module === "blog") {
         if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug)) return { error: "Slug must use lowercase letters, numbers, and hyphens." };
-        if (listRecords("blog").some((entry) => entry.slug === data.slug && entry.id !== id)) return { error: "This post URL is already in use." };
+        if ((await listRecords("blog")).some((entry) => entry.slug === data.slug && entry.id !== id)) return { error: "This post URL is already in use." };
       }
-      saveRecord(module, data, id);
+      await saveRecord(module, data, id);
     } else return { error: "Unknown operation." };
     revalidatePath("/admin", "layout");
     if (["artists", "gallery", "blog"].includes(module)) revalidatePath(`/${module}`, "layout");

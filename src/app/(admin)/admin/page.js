@@ -4,9 +4,9 @@ import { listRecords } from "@/server/db/admin-store";
 
 export default async function AdminPage() {
   await requireAdmin();
-  const artists = listRecords("artists");
-  const programs = listRecords("programs");
-  const invoices = listRecords("invoices");
+  const artists = (await listRecords("artists"));
+  const programs = (await listRecords("programs"));
+  const invoices = (await listRecords("invoices"));
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = programs.filter((entry) => entry.date >= today && entry.status !== "Cancelled").sort((first, second) => `${first.date}${first.time}`.localeCompare(`${second.date}${second.time}`));
   const outstanding = invoices.filter((entry) => !["Cancelled", "Draft"].includes(entry.status)).reduce((total, entry) => total + Math.max(0, Number(entry.amount) * (1 + Number(entry.tax || 0) / 100) - Number(entry.paid || 0)), 0);

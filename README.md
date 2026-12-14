@@ -58,7 +58,7 @@ Database, uploads, and band content are left for your project decisions. Admin a
 
 `/admin` includes overview metrics, artists, program scheduling, invoices, expenses, equipment, tasks, and contacts. Each module supports create, edit, delete, and search. Status filters are available where applicable. Invoice detail pages include tax/payment/balance calculations and browser Print / Save PDF.
 
-Admin records persist in `data/band.sqlite` using Node's built-in SQLite module. **Node.js 22.13+ is required for the admin workspace.** Deploy on a Node server with a persistent writable volume; set `ADMIN_DATA_DIR` to that volume's directory. An ephemeral/serverless filesystem does not preserve this database. Back up the SQLite database using SQLite-aware tooling and include the WAL when copying a live database.
+Vercel requires a server-only DATABASE_URL pointing to a dedicated PostgreSQL database. Use the pooled connection string with TLS and redeploy. The first request creates drifo_records and its indexes, so the database role needs schema creation privileges. Use separate databases for preview and production. Outside Vercel, omitting DATABASE_URL selects local SQLite (Node.js 22.13+, data/band.sqlite or ADMIN_DATA_DIR). Switching databases does not copy existing records.
 
 All admin pages and mutation actions independently verify the admin session. Credentials belong in server environment variables, not in frontend code. No sample business records are pre-populated.
 

@@ -7,7 +7,7 @@ import PrintButton from "@/features/admin/print-button";
 export default async function InvoicePage({ params }) {
   await requireAdmin();
   const { id } = await params;
-  const invoice = listRecords("invoices").find((entry) => entry.id === id);
+  const invoice = (await listRecords("invoices")).find((entry) => entry.id === id);
   if (!invoice) notFound();
   const subtotal = Number(invoice.amount);
   const tax = Math.round(subtotal * Number(invoice.tax || 0)) / 100;

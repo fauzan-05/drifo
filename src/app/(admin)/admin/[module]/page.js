@@ -8,5 +8,5 @@ export default async function ModulePage({ params }) {
   await requireAdmin();
   const { module } = await params;
   if (!Object.hasOwn(modules, module)) notFound();
-  return <RecordManager module={module} records={listRecords(module)} />;
+  return <RecordManager module={module} records={(await listRecords(module))} />;
 }

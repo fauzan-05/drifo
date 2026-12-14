@@ -4,5 +4,5 @@ import FinanceManagement from "@/features/admin/finance-management";
 
 export default async function ManagementPage() {
   await requireAdmin();
-  return <FinanceManagement income={listRecords("income")} expenses={listRecords("expenses")} />;
+  return <FinanceManagement income={(await listRecords("income"))} expenses={(await listRecords("expenses"))} />;
 }
